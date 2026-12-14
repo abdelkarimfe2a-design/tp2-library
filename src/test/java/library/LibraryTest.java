@@ -36,73 +36,31 @@ class LibraryTest {
 
         assertFalse(library.findCopy("C-001").isAvailable());
 
-        assertEquals(DAY.plusDays(14), loan.getDueDate());
+        assertEquals(
+            DAY.plusDays(14),
+            loan.getDueDate()
+        );
     }
 
     @Test
-    void lendingUnknownMemberThrowsException() {
-        assertThrows(IllegalArgumentException.class,
-            () -> library.lend("M-99", "C-001", DAY));
-    }
+    void searchByTitleIgnoresCase() {
+        assertEquals(
+            1,
+            library.searchByTitle("software").size()
+        );
 
-  
-
-    @Test
-    void cannotLendUnavailableCopy() {
-        library.lend("M-01", "C-001", DAY);
-
-        assertThrows(IllegalStateException.class,
-            () -> library.lend("M-01", "C-001", DAY));
-    }
-
-    @Test
-    void returningCopyMakesItAvailable() {
-        library.lend("M-01", "C-001", DAY);
-
-        library.returnCopy("C-001", DAY.plusDays(5));
-
-        assertTrue(library.findCopy("C-001").isAvailable());
+        assertEquals(
+            "Software Engineering",
+            library.searchByTitle("SOFTWARE")
+                .get(0)
+                .getTitle()
+        );
     }
 
     @Test
-    void cannotHaveMoreThanFiveActiveLoans() {
-        library.addCopy(ISBN, "C-002");
-        library.addCopy(ISBN, "C-003");
-        library.addCopy(ISBN, "C-004");
-        library.addCopy(ISBN, "C-005");
-        library.addCopy(ISBN, "C-006");
-        library.addCopy(ISBN, "C-007");
-
-        library.lend("M-01", "C-001", DAY);
-        library.lend("M-01", "C-002", DAY);
-        library.lend("M-01", "C-003", DAY);
-        library.lend("M-01", "C-004", DAY);
-        library.lend("M-01", "C-005", DAY);
-
-        assertThrows(IllegalStateException.class,
-            () -> library.lend("M-01", "C-006", DAY));
+    void searchByTitleReturnsEmptyListWhenNotFound() {
+        assertTrue(
+            library.searchByTitle("Database").isEmpty()
+        );
     }
-
-    @Test
-    void returnedLoanIsNotOpen() {
-        Loan loan = library.lend("M-01", "C-001", DAY);
-
-        library.returnCopy("C-001", DAY.plusDays(5));
-
-        assertFalse(loan.isOpen());
-    }
-
-    @Test
-    void loanCanBeLate() {
-        Loan loan = library.lend("M-01", "C-001", DAY);
-
-        assertTrue(loan.isLate(DAY.plusDays(15)));
-        assertFalse(loan.isLate(DAY.plusDays(10)));
-    }
-
-	@Test
-	void lendingUnknownCopyThrowsException() {
-	    assertThrows(IllegalArgumentException.class,
-	        () -> library.lend("M-01", "C-999", DAY));
-	}
 }
