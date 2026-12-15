@@ -1,0 +1,33 @@
+@startuml
+|Librarian|
+start
+:Receive the member's request;
+:Identify the member;
+:Select the copy;
+
+|System|
+:Check borrowing rights;
+
+if (Rights accepted?) then (yes)
+
+  |Librarian|
+  :Register the loan;
+
+  repeat
+    :Select another copy;
+
+    |System|
+    :Check copy availability;
+
+  repeat while (Another copy needed?) is (yes) not (no)
+
+  |Librarian|
+  :Give the copy to the member;
+
+else (no)
+  |System|
+  :Refuse the loan;
+endif
+
+stop
+@enduml

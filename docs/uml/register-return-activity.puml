@@ -1,0 +1,34 @@
+@startuml
+
+title Register a Return - Activity Diagram
+
+|Librarian|
+start
+:Receive the returned copy;
+:Identify the copy;
+
+|System|
+:Retrieve the corresponding loan;
+:Check the return date;
+
+if (Return is late?) then (Yes)
+  :Activate extension point\n"late return";
+  :Execute Suspend the member;
+endif
+
+:Close the loan;
+
+if (Copy is reserved?) then (Yes)
+  :Keep the copy aside;
+  :Notify the member who reserved it;
+else (No)
+  :Mark the copy as available;
+endif
+
+:Record the return;
+
+|Librarian|
+:Confirm the return;
+stop
+
+@enduml
